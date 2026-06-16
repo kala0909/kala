@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: #FFFFFF;
+    --color-surface: #F4F4F4;
+    --color-surface-elevated: #FFFFFF;
+    --color-border: #E0E0E0;
+    --color-border-focus: #0F62FE;
+    --color-text-primary: #161616;
+    --color-text-secondary: #525252;
+    --color-text-tertiary: #A2A2A2;
+    --color-accent: #000000;
+    --color-accent-inverse: #FFFFFF;
+    --color-link: #0F62FE;
+    --color-error: #DA1E28;
+    --color-success: #24A148;
+    --color-warning: #F1C21B;
+    --color-state-start: #0F62FE;
+    --color-state-accept: #000000;
+    --color-state-normal: #FFFFFF;
+    --color-state-active: #0F62FE;
+    --color-transition-line: #525252;
+    --color-transition-active: #0F62FE;
+    --color-canvas-grid: #E0E0E0;
+
+    --radius: 0px;
+
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  [data-theme="dark"] {
+    --color-background: #161616;
+    --color-surface: #262626;
+    --color-surface-elevated: #393939;
+    --color-border: #525252;
+    --color-border-focus: #4589FF;
+    --color-text-primary: #F4F4F4;
+    --color-text-secondary: #C6C6C6;
+    --color-text-tertiary: #6F6F6F;
+    --color-accent: #F4F4F4;
+    --color-accent-inverse: #161616;
+    --color-link: #78A9FF;
+    --color-error: #FA4D56;
+    --color-success: #42BE65;
+    --color-warning: #F1C21B;
+    --color-state-start: #4589FF;
+    --color-state-accept: #F4F4F4;
+    --color-state-normal: #262626;
+    --color-state-active: #4589FF;
+    --color-transition-line: #C6C6C6;
+    --color-transition-active: #4589FF;
+    --color-canvas-grid: #393939;
+  }
+
+  * {
+    transition: background-color 0.3s ease-in-out,
+                border-color 0.3s ease-in-out,
+                color 0.3s ease-in-out,
+                fill 0.3s ease-in-out,
+                stroke 0.3s ease-in-out;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-inverse);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+  .btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--color-accent);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-accent-inverse);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-accent);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .btn-ghost:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .input-field {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: var(--font-mono);
+    color: var(--color-text-primary);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input-field:focus {
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 2px rgba(15, 98, 254, 0.2);
+  }
+  .input-field::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  .card-surface {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    padding: 16px;
+  }
+
+  .text-primary { color: var(--color-text-primary); }
+  .text-secondary { color: var(--color-text-secondary); }
+  .text-tertiary { color: var(--color-text-tertiary); }
+  .text-error { color: var(--color-error); }
+  .text-success { color: var(--color-success); }
+  .text-warning { color: var(--color-warning); }
+  .text-link { color: var(--color-link); }
+  .text-accent { color: var(--color-accent); }
+
+  .bg-background { background-color: var(--color-background); }
+  .bg-surface { background-color: var(--color-surface); }
+  .bg-surface-elevated { background-color: var(--color-surface-elevated); }
+  .bg-accent { background-color: var(--color-accent); }
+
+  .border-default { border-color: var(--color-border); }
+  .border-focus { border-color: var(--color-border-focus); }
+}
+
+@layer utilities {
+  @keyframes pulse-ring {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  @keyframes fade-empty {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes attention-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 1.5s ease-in-out infinite;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+  }
+
+  .animate-shake {
+    animation: shake 0.3s ease;
+  }
+
+  .animate-fade-empty {
+    animation: fade-empty 3s ease-in-out infinite;
+  }
+
+  .animate-attention-pulse {
+    animation: attention-pulse 2s ease-in-out infinite;
+  }
+}
